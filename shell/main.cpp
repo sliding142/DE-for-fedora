@@ -18,7 +18,7 @@ int main(int argc, char *argv[]) {
             LayerShellQt::Window::AnchorLeft |
             LayerShellQt::Window::AnchorRight));
         layerWindow->setLayer(LayerShellQt::Window::LayerTop);
-        layerWindow->setExclusiveZone(28);
+        layerWindow->setExclusiveZone(window->height());
         layerWindow->setKeyboardInteractivity(LayerShellQt::Window::KeyboardInteractivityNone);
     }
 
