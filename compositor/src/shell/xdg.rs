@@ -345,7 +345,9 @@ impl<BackendData: Backend> XdgShellHandler for AnvilState<BackendData> {
             .or_else(|| self.space.outputs().next())
             // Assumes that at least one output exists
             .expect("No outputs found");
-        let geometry = self.space.output_geometry(output).unwrap();
+        let output_geo = self.space.output_geometry(output).unwrap();
+        let mut geometry = smithay::desktop::layer_map_for_output(output).non_exclusive_zone();
+        geometry.loc += output_geo.loc;
 
         surface.with_pending_state(|state| {
             state.states.set(xdg_toplevel::State::Maximized);
