@@ -1,0 +1,17 @@
+# Rust / Cargo
+/compositor/target/
+target/
+
+# C++ / CMake / Qt
+/shell/build/
+build/
+
+# OS image build outputs
+*.qcow2
+*.iso
+*.raw
+
+# Editor / OS clutter
+.DS_Store
+*.swp
+.vscode/
