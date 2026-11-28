@@ -691,6 +691,19 @@ impl<BackendData: Backend + 'static> AnvilState<BackendData> {
                 })
                 .expect("Failed to init wayland socket source");
             info!(name = socket_name, "Listening on wayland socket");
+
+            // Auto-start dhruva-shell (uses local dev build if present, else system PATH)
+            let shell_bin = if std::path::Path::new("../shell/build/dhruva-shell").exists() {
+                "../shell/build/dhruva-shell"
+            } else {
+                "dhruva-shell"
+            };
+            if let Err(err) = std::process::Command::new(shell_bin)
+                .env("WAYLAND_DISPLAY", &socket_name)
+                .spawn()
+            {
+                warn!("Failed to auto-start dhruva-shell ({}): {}", shell_bin, err);
+            }
             Some(socket_name)
         } else {
             None
